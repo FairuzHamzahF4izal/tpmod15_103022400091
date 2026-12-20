@@ -1,0 +1,51 @@
+###
+@base = http://localhost:3001
+@token = tempel_accessToken_dari_login_di_sini
+
+###
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+###
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+###
+GET {{base}}/tasks
+Authorization: Bearer {{token}}
+
+###
+POST {{base}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Belajar NestJS", "description": "Modul 13", "priority": "high" }
+
+###
+POST {{base}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "" }
+
+###
+PATCH {{base}}/tasks/<id>
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "done": true }
+
+###
+DELETE {{base}}/tasks/<id>
+Authorization: Bearer {{token}}
+
+###
+POST {{base}}/ai/parse-task
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "text": "besok saya harus belajar Prisma, deadline Jumat, prioritas tinggi" }
